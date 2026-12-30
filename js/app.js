@@ -35,6 +35,7 @@
       <div class="rev">${foto(p, 'loading="lazy"')}</div>
       <div><h2>${esc(p.nome)}</h2><p>${esc(p.desc)}</p><div class="preco">${textoPreco(p)}</div>${ctrl(p)}</div>
     </article>`).join('');
+  $('#preco-grande').textContent = textoPreco(L.grande);
   $('#chips').innerHTML = grupo('kg').map((p, i) => `
     <label><input type="radio" name="kg" value="${p.id}" ${i ? '' : 'checked'}><span>${esc(p.nome)}</span></label>`).join('');
 
@@ -180,13 +181,20 @@
   /* ---------- hero ---------- */
   const minis = grupo('mini'), heroImg = $('#hero-img'), raiz = document.documentElement;
   $('#escolha').innerHTML = minis.map((p, i) => `<button type="button" data-sabor="${p.id}" aria-pressed="${!i}">${esc(p.nome)}</button>`).join('');
+  // A cor vai direto em cada elemento (sem depender de variável herdada), para animar igual em todo navegador
+  function pintar(cor) {
+    raiz.style.setProperty('--sabor', cor);
+    $$('.topo,.hero,.bola').forEach(e => { e.style.backgroundColor = cor; });
+    $('.hero .calda path').style.fill = cor;
+    const velho = $('meta[name=theme-color]'), novo = velho.cloneNode();
+    novo.content = cor; velho.replaceWith(novo); // recriar a tag faz a barra do navegador acompanhar
+  }
   $('#escolha').addEventListener('click', e => {
     const b = e.target.closest('[data-sabor]');
     if (!b) return;
     const p = catalogo.get(b.dataset.sabor);
     $$('[data-sabor]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    raiz.style.setProperty('--sabor', p.cor);
-    $('meta[name=theme-color]').content = p.cor;
+    pintar(p.cor);
     Object.assign(heroImg, { src: 'assets/img/' + p.img, width: p.w, height: p.h, alt: p.titulo });
     animar(heroImg, 'cai');
   });
@@ -216,12 +224,12 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['sabores', 'grande', 'como-pedir', 'sobre'].forEach(id => secoes.observe($('#' + id)));
 
-  const noCardapio = new Set(); // no celular, o botão flutuante não pode cobrir o "Adicionar"
+  const noCardapio = new Set(); // no celular, o botão flutuante não pode cobrir os sabores nem o "Adicionar"
   const cardapio = new IntersectionObserver(es => {
     es.forEach(e => noCardapio[e.isIntersecting ? 'add' : 'delete'](e.target));
     document.body.classList.toggle('no-cardapio', noCardapio.size > 0);
   }, { rootMargin: '-25% 0px -10% 0px' });
-  ['#minis', '#extra', '#potes'].forEach(s => cardapio.observe($(s)));
+  ['#inicio', '#minis', '#extra', '#potes'].forEach(s => cardapio.observe($(s)));
 
   $('#ano').textContent = new Date().getFullYear();
   desenhar();

@@ -2,7 +2,7 @@
 @font-face{font-family:Figtree;src:url(../assets/fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 
 :root{
-  color-scheme:light;
+  color-scheme:only light;
   --creme:#fdf1e4; --marrom:#3f1a10; --marrom2:#5a2616; --texto:#6a4334; --caramelo:#b8641a;
   --sabor:#f4b73f;
   --lado:clamp(18px,5vw,64px); --mola:cubic-bezier(.3,1.5,.5,1); --suave:cubic-bezier(.2,.8,.2,1);
@@ -35,7 +35,7 @@ p{text-wrap:pretty}
 
 /* topo */
 .topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:8px calc(max(0px,(100% - 1320px)/2) + var(--lado));background:var(--sabor);transition:background-color .6s}
-.topo.solto{background:var(--creme);box-shadow:0 1px 0 #3f1a1022}
+.topo.solto{background:var(--creme)!important;box-shadow:0 1px 0 #3f1a1022}
 .marca img{width:104px;filter:brightness(.42);transition:filter .4s}
 .solto .marca img{filter:none}
 .topo nav{display:flex;gap:28px;margin-inline:auto}
@@ -62,7 +62,8 @@ h1{font-size:clamp(45px,6.7vw,90px);line-height:.98}
 .escolha{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .escolha button{display:flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:99px;border:2px solid #3f1a1040;background:transparent;font-weight:600;transition:background-color .25s,color .25s}
 .escolha button[aria-pressed=true]{background:var(--marrom);border-color:var(--marrom);color:var(--creme)}
-.calda{position:absolute;top:calc(100% - 1px);left:50%;translate:-50% 0;width:max(100% + 6px,1100px);height:auto;fill:var(--sabor);transition:fill .6s;transform-origin:50% 0;pointer-events:none}
+.calda{position:absolute;top:calc(100% - 1px);left:50%;translate:-50% 0;width:max(100% + 6px,1100px);height:auto;fill:var(--sabor);transform-origin:50% 0;pointer-events:none}
+.hero .calda path{transition:fill .6s}
 .js .calda{animation:escorre 1.8s var(--suave) both}
 @keyframes escorre{from{transform:scaleY(.2)}}
 .gelatina{animation:gelatina .9s both}
@@ -90,8 +91,9 @@ h1{font-size:clamp(45px,6.7vw,90px);line-height:.98}
 .extra h3{font-size:26px}.extra p{color:var(--texto)}
 .extra .ctrl{margin:0;width:210px}
 
-.potes{display:grid;grid-template-columns:1fr 1fr}
-.pote{background:var(--cor);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,2.5vw,40px);align-items:center;padding:clamp(36px,5vw,76px) clamp(18px,3.5vw,56px)}
+.potes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pote{background:var(--cor);display:grid;align-content:start;gap:26px;padding:clamp(36px,5vw,72px) clamp(18px,3.5vw,56px)}
+.pote>.rev{max-width:340px;width:100%;margin-inline:auto}
 .pote.claro{color:var(--creme)}
 .pote.claro .escuro{background:var(--creme);color:var(--marrom)}
 .pote.claro :focus-visible{outline-color:var(--creme)}
@@ -104,7 +106,8 @@ h1{font-size:clamp(45px,6.7vw,90px);line-height:.98}
 .grande{background:#f6d6ae}
 .grande-in{max-width:1180px;margin:auto;padding:clamp(48px,7vw,96px) var(--lado);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
 .grande img{width:100%;max-width:500px;margin:auto}
-.grande p{margin:16px 0 20px;max-width:46ch}
+.grande p{margin:16px 0;max-width:46ch}
+.grande .preco{font-family:Gloock,Georgia,serif;font-size:clamp(38px,4vw,56px);line-height:1;margin-bottom:22px}
 fieldset{border:0;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chips label{position:relative;cursor:pointer}
@@ -147,6 +150,7 @@ fieldset{border:0;padding:0}
 address{font-style:normal;display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
 address a{padding:10px 0;font-weight:650}
 small{font-size:15px}
+.credito{flex-basis:100%;text-align:center;font-size:15px}
 
 /* flutuantes */
 .flutua{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:15;width:60px;height:60px;border-radius:50%;background:#0c6b3f;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #3f1a1040;transition:transform .3s var(--mola)}
@@ -189,7 +193,7 @@ small{font-size:15px}
 .js .rev{opacity:0;transform:translateY(26px);transition:opacity .7s var(--suave),transform .7s var(--suave);transition-delay:var(--d,0s)}
 .js .rev.in{opacity:1;transform:none}
 
-@media(max-width:1080px){.grade{grid-template-columns:1fr 1fr}.potes{grid-template-columns:1fr}}
+@media(max-width:1080px){.grade{grid-template-columns:1fr 1fr}.potes{grid-template-columns:1fr}.pote{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 @media(max-width:860px){
   .hamb{display:block;margin-right:-10px}.sacola{margin-left:auto}.topo{gap:8px}
   .topo nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:inherit;padding:4px var(--lado) 18px;visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
@@ -200,7 +204,8 @@ small{font-size:15px}
 }
 @media(max-width:700px){
   body{font-size:16px}
-  .hero-in{grid-template-columns:1fr;gap:18px;min-height:0}
+  .hero-in{grid-template-columns:1fr;gap:12px;min-height:0}
+  .vitrine{gap:12px}.palco{width:min(86%,330px)}
   .hero{margin-bottom:84px}.calda{width:1000px}
   .marca img{width:88px}
   .grade{gap:10px}.card{border-radius:22px;padding:12px}.card p{font-size:15px}
@@ -224,5 +229,8 @@ small{font-size:15px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  /* só a cor continua suave: não é movimento, e a troca de sabor fica igual em todo aparelho */
+  html .topo,html .hero,html .bola{transition:background-color .6s!important}
+  html .hero .calda path{transition:fill .6s!important}
   .js .rev{opacity:1;transform:none}.js .fio{clip-path:none}
 }
